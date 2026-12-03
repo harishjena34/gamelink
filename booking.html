@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Player – GameLink</title>
+<meta name="description" content="GameLink – Book Free Fire players: Zone Pusher, IGL, Rusher and Support.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><b>G</b>Game<span>Link</span></a>
+<nav aria-label="Main"><a href="index.html" class="">Home</a><a href="browse.html" class="on">Browse</a><a href="casual-girl-gamer.html">Casual Girl Gamer</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="spacer"></div>
+<a class="btn btn-wa" data-wa="Hi GameLink! I would like to book a Free Fire player.">WhatsApp</a>
+</div></header>
+<main id="booking"><div class="wrap">
+ <div class="steps-bar"><span class="cur"><i>1</i>Booking details</span><span>→</span><span><i>2</i>Payment (WhatsApp)</span><span>→</span><span><i>3</i>Confirmation</span></div>
+ <div class="b-grid"><div>
+  <div class="box"><h3>Booking details</h3><div class="pl-row" id="pl"></div></div>
+
+  <div class="box" data-for="comp"><h3>Team mode</h3><div class="opts two-col">
+   <label class="opt"><input type="radio" name="team" value="Duo" checked><div><b>Duo</b><span id="pduo"></span> per match</div></label>
+   <label class="opt"><input type="radio" name="team" value="Squad"><div><b>Squad</b><span id="psq"></span> per match</div></label></div></div>
+
+  <div class="box" id="mtbox" data-for="comp"><h3>Match type</h3><div class="opts two-col">
+   <label class="opt"><input type="radio" name="mt" value="BR Match" checked><div><b>BR Match</b><span>Battle Royale</span></div></label>
+   <label class="opt"><input type="radio" name="mt" value="CS Match"><div><b>CS Match</b><span>Clash Squad</span></div></label></div></div>
+
+  <div class="box" data-for="girls"><h3>Booking type</h3><div class="opts two-col">
+   <label class="opt"><input type="radio" name="bt" value="match" checked><div><b>Per match</b><span id="pm"></span> per match</div></label>
+   <label class="opt"><input type="radio" name="bt" value="hour"><div><b>Hourly</b><span id="ph"></span> per hour</div></label></div></div>
+
+  <div class="box"><h3 id="cnttitle">Number of matches</h3>
+   <div class="counter"><button type="button" id="minus" aria-label="Fewer matches">−</button><output id="cnt" aria-live="polite">1</output><button type="button" id="plus" aria-label="More matches">+</button></div>
+   <p class="hint" id="cnthint">You can book 1 to 10 matches at a time.</p></div>
+
+  <div class="box"><h3>Date</h3><div class="opts">
+   <label class="opt"><input type="radio" name="d" value="today" checked><div><b>Today</b></div></label>
+   <label class="opt"><input type="radio" name="d" value="tomorrow"><div><b>Tomorrow</b></div></label>
+   <label class="opt"><input type="radio" name="d" value="custom"><div><b>Custom date</b></div></label></div>
+   <div class="f" style="margin-top:14px"><input id="date" type="date" hidden aria-label="Custom date"></div></div>
+
+  <div class="box"><h3>Time</h3><div class="opts two-col">
+   <label class="opt"><input type="radio" name="t" value="now" id="t-now" checked><div><b>Right now</b><span>Start immediately</span></div></label>
+   <label class="opt"><input type="radio" name="t" value="custom"><div><b>Custom time</b><span>Pick a time</span></div></label></div>
+   <p class="hint" id="nowhint"></p>
+   <div class="f" style="margin-top:14px"><input id="time" type="time" hidden aria-label="Custom time"></div></div>
+
+  <div class="box"><h3>Special instructions (optional)</h3>
+   <div class="f"><textarea id="note" placeholder="e.g. Push more zones, use specific strategies"></textarea></div></div>
+  <div class="box" data-for="girls"><h3>Code of Conduct</h3><div id="rulesbox"></div>
+   <label class="coc"><input type="checkbox" id="coc"> I have read and agree to the Code of Conduct.</label></div>
+  <a class="btn btn-o" href="javascript:history.back()">← Back</a>
+ </div>
+ <aside class="box sum"><h3>Order summary</h3>
+  <div class="line"><span>Player</span><b id="sp"></b></div>
+  <div class="line"><span id="srl">Role</span><b id="sr"></b></div>
+  <div class="line" data-for="comp"><span>Team mode</span><b id="sm"></b></div>
+  <div class="line" data-for="comp"><span>Match type</span><b id="smt"></b></div>
+  <div class="line" data-for="girls"><span>Booking type</span><b id="sbt"></b></div>
+  <div class="line"><span id="snl">Matches</span><b id="sn"></b></div>
+  <div class="line"><span>When</span><b id="sw"></b></div>
+  <div class="total"><span>Total</span><b id="st"></b></div>
+  <div class="note">Payment is handled on WhatsApp. Tap the button and your booking message will be ready to send. We will reply with the payment details and connect you with the player once payment is received. If a player declines, you are not charged.</div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn btn-wa btn-block" id="go" type="button">Confirm on WhatsApp</button>
+ </aside></div></div>
+<div class="mbar mbar-col"><div class="mrow"><div><small>Total</small><b id="mtot"></b></div><button class="btn btn-wa" id="mgo" type="button">Confirm on WhatsApp</button></div><div class="err" id="merr" role="alert"></div></div></main>
+<footer><div class="wrap">© 2026 GameLink. All bookings are handled on WhatsApp.<small>GameLink is not affiliated with Garena. Free Fire is a trademark of Garena.</small></div></footer>
+<script src="script.js"></script></body></html>

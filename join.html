@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join as a player – GameLink</title>
+<meta name="description" content="GameLink – Book Free Fire players: Zone Pusher, IGL, Rusher and Support.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><b>G</b>Game<span>Link</span></a>
+<nav aria-label="Main"><a href="index.html" class="">Home</a><a href="browse.html">Browse</a><a href="casual-girl-gamer.html">Casual Girl Gamer</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="spacer"></div>
+<a class="btn btn-wa" data-wa="Hi GameLink! I would like to book a Free Fire player.">WhatsApp</a>
+</div></header>
+<main>
+<div class="page-hero"><div class="wrap"><h1>Join as a <em>player</em></h1><p>Any gamer can apply. Female gamers can also apply for the Casual Girl Gamer section. Fill in this form and we'll continue on WhatsApp.</p></div></div>
+<div class="wrap" style="max-width:760px;padding:36px 20px 70px">
+ <div id="joinform" class="box">
+  <div class="two"><div class="f"><label for="jign">Player IGN (in-game name)</label><input id="jign" placeholder="e.g. FF_Harsh07" autocomplete="off"></div>
+  <div class="f"><label for="juid">Game UID</label><input id="juid" inputmode="numeric" pattern="[0-9]*" maxlength="11" placeholder="Numbers only (max 11 digits)" autocomplete="off"></div></div>
+  <div class="two"><div class="f"><label for="jgender">Gender</label><select id="jgender"><option value="">Select gender</option><option>Male</option><option>Female</option></select></div>
+  <div class="f"><label for="jrole">Apply as</label><select id="jrole"><option>Zone Pusher</option><option>IGL</option><option>Rusher</option><option>Support</option><option>Casual Girl Gamer</option></select><small id="jgnote" style="color:var(--muted)"></small></div></div>
+  <div class="two"><div class="f"><label for="jserver">Server</label><select id="jserver"><option>India</option><option>Nepal</option><option>Bangladesh</option><option>Other</option></select></div>
+  <div class="f"><label for="jlangs">Languages you speak</label><input id="jlangs" placeholder="e.g. Hindi, English, Odia"></div></div>
+  <div class="f"><label id="jslab">Your style (choose exactly 3)</label><div id="jstyle" class="pills" role="group" aria-labelledby="jslab"></div><small id="jscount" style="color:var(--muted)">0 of 3 selected</small></div>
+  <div class="note">Prices are set by GameLink, so you don't need to enter one. Your game UID goes only to GameLink in the WhatsApp message and is never shown on the website. Do not share your phone number, address or personal photos here. After you press the button, WhatsApp opens with your details. Send a short voice message in the same chat, because every profile needs a voice sample. We review each application before publishing.</div>
+  <label class="coc"><input type="checkbox" id="jage"> I confirm that I am 18 years or older.</label>
+  <label class="coc"><input type="checkbox" id="jrules"> I agree to the Code of Conduct below.</label>
+  <ul class="rules" style="margin:12px 0 18px"><li>Be respectful to everyone.</li><li>Gaming only. You never have to share personal contact details or meet anyone.</li><li>You can decline any booking or end a session if you feel uncomfortable.</li></ul>
+  <div class="err" id="jerr" role="alert"></div>
+  <button class="btn btn-wa btn-block" id="jgo" type="button">Apply on WhatsApp</button>
+ </div></div></main>
+<footer><div class="wrap">© 2026 GameLink. All bookings are handled on WhatsApp.<small>GameLink is not affiliated with Garena. Free Fire is a trademark of Garena.</small></div></footer>
+<script src="script.js"></script></body></html>

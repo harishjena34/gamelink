@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casual Girl Gamer – GameLink</title>
+<meta name="description" content="GameLink – Book Free Fire players: Zone Pusher, IGL, Rusher and Support.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><b>G</b>Game<span>Link</span></a>
+<nav aria-label="Main"><a href="index.html" class="">Home</a><a href="browse.html">Browse</a><a href="casual-girl-gamer.html" class="on">Casual Girl Gamer</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="spacer"></div>
+<a class="btn btn-wa" data-wa="Hi GameLink! I would like to book a Free Fire player.">WhatsApp</a>
+</div></header>
+<main>
+<div class="page-hero"><div class="wrap girls-hero"><div><h1>Casual <em>Girl Gamer</em></h1><p>Team up with friendly girl gamers for a fun match. Any skill level is welcome. Pay per match or per hour, and hear their voice before you book.</p></div>
+ <a class="btn btn-o" href="join.html">Join as a Girl player</a></div></div>
+<div class="wrap browse">
+ <aside class="filter" aria-label="Filters">
+  <div class="fhead"><b>Filters</b><button class="fclose" type="button" aria-label="Close filters">✕</button></div>
+  <button class="reset" id="greset" type="button">Reset</button><h4>Language</h4>
+  <select id="glang" aria-label="Language"></select>
+  <h4>Server</h4>
+  <label><input type="checkbox" name="server" value="India"> India</label>
+  <label><input type="checkbox" name="server" value="Nepal"> Nepal</label>
+  <label><input type="checkbox" name="server" value="Bangladesh"> Bangladesh</label>
+  <label><input type="checkbox" name="server" value="Other"> Other</label>
+  <h4>Max price per hour: <span id="gmaxv">₹1000</span></h4>
+  <input type="range" id="gmax" min="100" max="1000" step="50" value="1000" aria-label="Max price per hour">
+  <h4>Availability</h4>
+  <label><input type="checkbox" id="gonl"> Online now</label>
+   <button class="btn btn-y btn-block fapply fclose" type="button">Show results</button>
+ </aside>
+ <div>
+  <div class="top-row"><div id="gcount"></div><button class="btn btn-o fbtn" id="fopen" type="button">Filters</button>
+   <select id="gsort" aria-label="Sort"><option value="best">Sort: Online first</option><option value="rating">Rating</option><option value="low">Price per hour: low to high</option><option value="high">Price per hour: high to low</option></select></div>
+  <div class="grid" id="ggrid"></div>
+  <details class="box" style="margin-top:22px"><summary style="cursor:pointer;font-weight:700">Code of Conduct (please read before booking)</summary><div id="grules" style="margin-top:12px"></div></details>
+ </div>
+</div></main>
+<footer><div class="wrap">© 2026 GameLink. All bookings are handled on WhatsApp.<small>GameLink is not affiliated with Garena. Free Fire is a trademark of Garena.</small></div></footer>
+<script src="script.js"></script></body></html>
