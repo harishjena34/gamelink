@@ -1,6 +1,6 @@
 /* ================= EDIT THESE ================= */
 // 1) Your WhatsApp number with country code, digits only (no + or spaces)
-const WHATSAPP = "+917205763851";
+const WHATSAPP = "+918093173601";
 
 // 2) Two Google Sheet "Publish to web" CSV links (Format: CSV). Leave empty to use the built-in sample players.
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA16mbFUq7zaqyrU87qn6_q5F7XY0ktiIQK-X3Isk9hFE1EY1L6hw0-afFxvwJ60EAqIZwst1ZOQ6y/pub?gid=0&single=true&output=csv";   // Sheet 1: all normal players (Browse page)
