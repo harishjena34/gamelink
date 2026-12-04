@@ -39,3 +39,9 @@ PRIVACY
 
 JOIN FORM: instead of a free-text About box, each player picks exactly 3 style options. They arrive in the WhatsApp message;
 copy them into the tags column of her sheet row, separated by | (e.g. Friendly|Talkative|Funny).
+
+HOME PAGE COUNTS: the Popular Services cards count players per role from your Players sheet (role must be exactly Zone Pusher, IGL, Rusher or Support).
+JOIN FORM UID: numbers only, up to 11 digits. FAQ: edit the answers in index.html (search for id="faq").
+
+DESIGN: neon theme, see DESIGN.md for colors, fonts and rules.
+PHOTOS: optional "photo" column in either sheet; put image files in the photos folder (see photos/README.txt).

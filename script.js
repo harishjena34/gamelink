@@ -1,6 +1,6 @@
 /* ================= EDIT THESE ================= */
 // 1) Your WhatsApp number with country code, digits only (no + or spaces)
-const WHATSAPP = "+918093173601";
+const WHATSAPP = "918093173601";
 
 // 2) Two Google Sheet "Publish to web" CSV links (Format: CSV). Leave empty to use the built-in sample players.
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA16mbFUq7zaqyrU87qn6_q5F7XY0ktiIQK-X3Isk9hFE1EY1L6hw0-afFxvwJ60EAqIZwst1ZOQ6y/pub?gid=0&single=true&output=csv";   // Sheet 1: all normal players (Browse page)
@@ -25,12 +25,12 @@ const FALLBACK_PLAYERS = [
 /* ============================================== */
 
 const $ = (s, r=document) => r.querySelector(s);
-const PALETTE = [["#7c3aed","#1e1b4b"],["#dc2626","#450a0a"],["#0891b2","#083344"],["#d97706","#451a03"],["#be123c","#4c0519"],["#2563eb","#172554"],["#059669","#022c22"],["#c026d3","#4a044e"]];
+const PALETTE = [["#0b8bd6","#0a1840"],["#c4219a","#3a0a35"],["#1f9d55","#0a2e17"],["#d9692a","#3a1a08"],["#6d3fd6","#1c0f45"],["#0e9bb5","#062a33"],["#cf3555","#3a0c18"],["#b38a12","#3a2a05"]];
 const hash = s => [...s].reduce((a,c)=>a+c.charCodeAt(0),0);
 const initials = n => n.replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase();
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-const av = (p,cls="") => {const c=PALETTE[hash(p.id)%PALETTE.length];return `<div class="av ${cls}" style="--c1:${c[0]};--c2:${c[1]}">${esc(initials(p.name))}</div>`};
+const av = (p,cls="") => {const c=PALETTE[hash(p.id)%PALETTE.length];const img=p.photo?`<img src="photos/${encodeURIComponent(p.photo)}" alt="" width="96" height="96" loading="lazy" onerror="this.remove()">`:"";return `<div class="av ${cls}" style="--c1:${c[0]};--c2:${c[1]}">${esc(initials(p.name))}${img}</div>`};
 const tierKey = t => ({Elite:"elite",Pro:"pro",Rising:"rising",Expert:"expert"}[t]||"expert");
 const tierCls = t => "tier "+tierKey(t);
 const genderIcon = g => g==="Female"?"♀":"♂";
@@ -84,7 +84,7 @@ function fromSheet(csv,girlsSheet){
     o.verified=/^(true|yes|y|1)$/i.test(o.verified||"");
     o.modes=o.modes||"BR / CS"; o.langs=o.langs||"Hindi, English"; o.skills=o.skills||o.role;
     o.quote=o.quote||"Ready to play"; o.bio=o.bio||`${o.name} is a ${o.role} on GameLink.`;
-    o.server=o.server||"India"; o.voice=o.voice||""; o.from=o.from||"India";
+    o.server=o.server||"India"; o.voice=o.voice||""; o.photo=o.photo||""; o.from=o.from||"India";
     o.section=girlsSheet?"girls":"competitive";
     if(girlsSheet&&!o.id.startsWith("cg-")) o.id="cg-"+o.id;
     o.match=+o.price_match||0; o.hour=+o.price_hour||0;
@@ -119,7 +119,7 @@ function girlProfile(p,s){
   return `<div class="wrap">
    <div class="p-head">${av(p)}<div>
      <h1>${esc(p.name)}${tick(p)} ${dot(p)}</h1>
-     <div class="row"><span class="pidchip">ID: ${pidText(p)}</span><span>🌐 ${esc(p.server)} server</span><span>🗣 ${esc(p.langs)}</span>${isNew(p)?'<span class="new">New</span>':""}</div></div></div>
+     <div class="row"><span class="pidchip">ID: ${pidText(p)}</span><span>${esc(p.server)} server</span><span>${esc(p.langs)}</span>${isNew(p)?'<span class="new">New</span>':""}</div></div></div>
    <div class="stats">
      <div class="stat"><b>${isNew(p)?"New":"★ "+esc(p.rating)}</b><span>${isNew(p)?"No reviews yet":esc(p.reviews)+" reviews"}</span></div>
      <div class="stat"><b>${esc(p.matches)}</b><span>Matches played</span></div>
@@ -135,8 +135,6 @@ function girlProfile(p,s){
      <div class="pr-lines"><div><span>Per match</span><b>₹${p.match}</b></div><div><span>Per hour</span><b>₹${p.hour}</b></div></div>
      <a class="btn btn-y btn-block" style="margin-top:14px" href="booking.html?p=${encodeURIComponent(p.id)}">${s==="Online"?"Book now":"Book for later"}</a>
      <p style="font-size:13px;color:var(--muted);margin-top:10px;text-align:center">${s==="Online"?"Available right now.":s==="Busy"?"Currently in a match. You can book a later time.":"Offline right now. You can book a later time."} The player may decline a booking, and you are not charged if she does.</p></div>
-     <div class="box"><h3>Quick info</h3><div class="qi"><span>⚡ Fast response on WhatsApp</span><span>🕒 Choose any date and time</span><span>🎧 WhatsApp support</span></div>
-       <a class="btn btn-o btn-block" style="margin-top:14px" href="${reportLink(p)}" target="_blank" rel="noopener">Report a problem</a></div>
    </aside></div></div>`;
 }
 
@@ -155,14 +153,40 @@ document.addEventListener("click",e=>{
 });
 
 (async function init(){
-  if(!($("#grid")||$("#ggrid")||$("#profile")||$("#booking"))) return;
+  if(!($("#grid")||$("#ggrid")||$("#profile")||$("#booking")||$("#svcs"))) return;
   const PLAYERS=await loadPlayers();
   const getP=id=>PLAYERS.find(p=>p.id===id);
   const param=k=>new URLSearchParams(location.search).get(k);
 
+  function chipsFor(hostId,groups,render){
+    const host=$("#"+hostId); if(!host) return {paint(){}};
+    host.innerHTML=groups.map(([label,name,vals])=>`<div class="crow"><span class="clabel">// ${label}</span><button type="button" class="chipbtn" data-g="${name}" data-v="">All</button>${vals.map(v=>`<button type="button" class="chipbtn" data-g="${name}" data-v="${v}">${v}</button>`).join("")}</div>`).join("");
+    host.addEventListener("click",e=>{
+      const b=e.target.closest("button[data-g]"); if(!b) return;
+      const boxes=[...document.querySelectorAll(`.filter input[name=${b.dataset.g}]`)];
+      if(b.dataset.v==="") boxes.forEach(x=>x.checked=false); else { const bx=boxes.find(x=>x.value===b.dataset.v); if(bx) bx.checked=!bx.checked; }
+      render(); const f=document.querySelector(".filter"); if(f) f.dispatchEvent(new Event("input"));
+    });
+    return {paint(){ host.querySelectorAll("button[data-g]").forEach(b=>{
+      const boxes=[...document.querySelectorAll(`.filter input[name=${b.dataset.g}]`)];
+      const on=b.dataset.v===""?!boxes.some(x=>x.checked):boxes.some(x=>x.value===b.dataset.v&&x.checked);
+      b.setAttribute("aria-pressed",on);
+    })}};
+  }
+
+  /* HOME: real player counts per role */
+  if($("#svcs")){
+    document.querySelectorAll("[data-count]").forEach(el=>{
+      if(loadFailed){ el.textContent=""; return; }
+      const n=PLAYERS.filter(p=>p.section!=="girls"&&p.role===el.dataset.count).length;
+      el.textContent=`${n} ${n===1?"player":"players"}`;
+    });
+  }
+
   /* BROWSE */
   if($("#grid")){
     const box=$("#grid");
+    let chips={paint(){}};
     const checked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
     const render=()=>{
       const lang=$("#flang").value, roles=checked("role"), genders=checked("gender"), servers=checked("server"), max=+$("#maxp").value, onlineOnly=$("#onl").checked, sort=$("#sort").value;
@@ -172,6 +196,7 @@ document.addEventListener("click",e=>{
       if(sort==="high")list.sort((a,b)=>b.low-a.low);
       if(sort==="rating")list.sort((a,b)=>rnum(b)-rnum(a));
       if(sort==="best")list.sort((a,b)=>(statusOf(a)==="Online"?0:1)-(statusOf(b)==="Online"?0:1));
+      chips.paint();
       $("#count").innerHTML=`Showing <b>${list.length}</b> ${list.length===1?"player":"players"}`;
       box.innerHTML=list.length?list.map(p=>`
        <article class="card t-${tierKey(p.tier)}">
@@ -184,7 +209,7 @@ document.addEventListener("click",e=>{
             <div class="pid">ID: ${pidText(p)}</div>
           </div>
         </div>
-        <div class="chips"><span class="chip">${genderIcon(p.gender)} ${esc(p.gender)}</span><span class="chip">🌐 ${esc(p.server)} server</span></div>
+        <div class="chips"><span class="chip">${genderIcon(p.gender)} ${esc(p.gender)}</span><span class="chip">${esc(p.server)} server</span></div>
         <div class="meta"><span>${ratingTxt(p)}</span><span><b>${esc(p.matches)}</b> matches</span></div>
         <div class="tags">${p.tags.split("|").map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
         ${voiceBtn(p)}
@@ -193,6 +218,7 @@ document.addEventListener("click",e=>{
        </article>`).join(""):`<div class="empty">${emptyMsg()}</div>`;
     };
     const role=param("role"); if(role){const el=[...document.querySelectorAll("input[name=role]")].find(i=>i.value===role);if(el)el.checked=true}
+    chips=chipsFor("rchips",[["Roles","role",["Zone Pusher","IGL","Rusher","Support"]],["Server","server",["India","Nepal","Bangladesh","Other"]]],render);
     fillLangSelect("flang");
     document.querySelectorAll(".filter input,.filter select,#sort").forEach(e=>e.addEventListener("input",render));
     $("#reset").addEventListener("click",()=>{document.querySelectorAll(".filter input[type=checkbox]").forEach(i=>i.checked=false);$("#flang").value="";$("#maxp").value=500;render()});
@@ -203,6 +229,7 @@ document.addEventListener("click",e=>{
   if($("#ggrid")){
     if($("#grules")) $("#grules").innerHTML=RULES;
     const G=PLAYERS.filter(p=>p.section==="girls");
+    let gchips={paint(){}};
     const checked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
     const render=()=>{
       const lang=$("#glang").value, servers=checked("server"), max=+$("#gmax").value, onlineOnly=$("#gonl").checked, sort=$("#gsort").value;
@@ -212,6 +239,7 @@ document.addEventListener("click",e=>{
       if(sort==="high")list.sort((a,b)=>b.hour-a.hour);
       if(sort==="rating")list.sort((a,b)=>rnum(b)-rnum(a));
       if(sort==="best")list.sort((a,b)=>(statusOf(a)==="Online"?0:1)-(statusOf(b)==="Online"?0:1));
+      gchips.paint();
       $("#gcount").innerHTML=`Showing <b>${list.length}</b> ${list.length===1?"player":"players"}`;
       $("#ggrid").innerHTML=list.length?list.map(p=>`
        <article class="card t-girls">
@@ -224,13 +252,14 @@ document.addEventListener("click",e=>{
             <div class="pid">ID: ${pidText(p)}</div>
           </div>
         </div>
-        <div class="chips"><span class="chip">🌐 ${esc(p.server)} server</span>${p.tags?p.tags.split("|").slice(0,2).map(t=>`<span class="chip">${esc(t)}</span>`).join(""):""}</div>
+        <div class="chips"><span class="chip">${esc(p.server)} server</span>${p.tags?p.tags.split("|").slice(0,2).map(t=>`<span class="chip">${esc(t)}</span>`).join(""):""}</div>
         ${hasBio(p)?`<p class="bio">${esc(p.bio)}</p>`:""}
         ${voiceBtn(p)}
         <div class="bot"><div class="pp"><div class="price">₹${p.match}<small> / match</small></div><div class="price hr">₹${p.hour}<small> / hour</small></div></div>
           <a class="btn btn-y" href="booking.html?p=${encodeURIComponent(p.id)}">Book now</a></div>
        </article>`).join(""):`<div class="empty">${emptyMsg()}</div>`;
     };
+    gchips=chipsFor("gchips",[["Server","server",["India","Nepal","Bangladesh","Other"]]],render);
     fillLangSelect("glang");
     document.querySelectorAll(".filter input,.filter select,#gsort").forEach(e=>e.addEventListener("input",render));
     $("#greset").addEventListener("click",()=>{document.querySelectorAll(".filter input[type=checkbox]").forEach(i=>i.checked=false);$("#glang").value="";$("#gmax").value=1000;render()});
@@ -248,7 +277,7 @@ document.addEventListener("click",e=>{
      <div class="p-head">${av(p)}<div>
        <h1>${esc(p.name)}${tick(p)} ${dot(p)}</h1>
        <div class="quote">${esc(p.quote)}</div>
-       <div class="row"><span class="pidchip">ID: ${pidText(p)}</span><span>${genderIcon(p.gender)} ${esc(p.gender)}</span><span>🌐 ${esc(p.server)} server</span><span>From: ${esc(p.from)}</span><span class="${tierCls(p.tier)}">${esc(p.tier)}</span></div></div></div>
+       <div class="row"><span class="pidchip">ID: ${pidText(p)}</span><span>${genderIcon(p.gender)} ${esc(p.gender)}</span><span>${esc(p.server)} server</span><span>From: ${esc(p.from)}</span><span class="${tierCls(p.tier)}">${esc(p.tier)}</span></div></div></div>
      <div class="stats">
        <div class="stat"><b>${isNew(p)?"New":"★ "+esc(p.rating)}</b><span>${isNew(p)?"No reviews yet":esc(p.reviews)+" reviews"}</span></div>
        <div class="stat"><b>${esc(p.matches)}</b><span>Total matches</span></div>
@@ -268,7 +297,7 @@ document.addEventListener("click",e=>{
        <div class="pr-lines"><div><span>Duo</span><b>₹${p.duo}</b></div><div><span>Squad</span><b>₹${p.squad}</b></div></div><small style="color:var(--muted)">Price per match</small>
        <a class="btn btn-y btn-block" style="margin-top:14px" href="booking.html?p=${encodeURIComponent(p.id)}">${s==="Online"?"Book player now":"Book for later"}</a>
        <p style="font-size:13px;color:var(--muted);margin-top:10px;text-align:center">${s==="Online"?"Available right now.":s==="Busy"?"Currently in a match. You can book a later time.":"Offline right now. You can book a later time."}</p></div>
-       <div class="box"><h3>Quick info</h3><div class="qi"><span>⚡ Fast response on WhatsApp</span><span>🕒 Choose any date and time</span><span>🎧 WhatsApp support</span></div></div>
+       <div class="box"><h3>Quick info</h3><div class="qi"><span>Fast response on WhatsApp</span><span>Choose any date and time</span><span>WhatsApp support</span></div></div>
      </aside></div></div>`;
     const g=p.section==="girls";
     $("#profile").insertAdjacentHTML("beforeend",`<div class="mbar"><div><small>${g?"From":"From"}</small><b>₹${g?p.match:p.low}</b><small> / match</small></div><a class="btn btn-y" href="booking.html?p=${encodeURIComponent(p.id)}">${s==="Online"?"Book now":"Book for later"}</a></div>`);
@@ -288,10 +317,10 @@ document.addEventListener("click",e=>{
     const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
     const money=n=>"₹"+n.toLocaleString("en-IN");
     let count=1;
-    const sub=girls?`🌐 ${esc(p.server)} server • ${esc(p.langs)}`:`${esc(p.role)} • ${esc(p.rank)}`;
+    const sub=girls?`${esc(p.server)} server • ${esc(p.langs)}`:`${esc(p.role)} • ${esc(p.rank)}`;
     const rate=isNew(p)?"New":`★ ${esc(p.rating)} (${esc(p.reviews)} reviews)`;
-    $("#pl").innerHTML=`${av(p)}<div><div class="nm" style="font-size:24px;font-weight:800;font-family:'Exo 2'">${esc(p.name)}${tick(p)}</div>
-      <div style="color:var(--muted)">${sub} • ID: ${pidText(p)}</div><div style="margin-top:6px">${dot(p)} &nbsp; ${rate}${girls?"":` &nbsp; 🌐 ${esc(p.server)}`}</div></div>`;
+    $("#pl").innerHTML=`${av(p)}<div><div class="nm" style="font-size:24px;font-weight:800;font-family:'Chakra Petch'">${esc(p.name)}${tick(p)}</div>
+      <div style="color:var(--muted)">${sub} • ID: ${pidText(p)}</div><div style="margin-top:6px">${dot(p)} &nbsp; ${rate}${girls?"":` &nbsp; Server: ${esc(p.server)}`}</div></div>`;
     if(girls){
       $("#pm").textContent=money(p.match); $("#ph").textContent=money(p.hour);
       $("#srl").textContent="Server"; $("#sr").textContent=p.server;
@@ -338,11 +367,9 @@ document.addEventListener("click",e=>{
       if(girls){ $("#sbt").textContent=rad("bt").value==="hour"?"Hourly":"Per match"; $("#snl").textContent="Duration"; $("#sn").textContent=`${durText()} × ${money(u)}`; }
       else { $("#sm").textContent=rad("team").value; $("#smt").textContent=zoneOnly?"BR Match":rad("mt").value; $("#sn").textContent=`${count} × ${money(u)}`; }
       $("#sw").textContent=whenText();
-      $("#st").textContent=money(u*count); $("#mtot").textContent=money(u*count);
+      $("#st").textContent=money(u*count);
     }
     document.querySelectorAll("#booking input").forEach(e=>e.addEventListener("input",sync));
-    document.body.classList.add("has-bar");
-    $("#mgo").addEventListener("click",()=>$("#go").click());
     $("#minus").addEventListener("click",()=>{count=Math.max(1,count-1);summary()});
     $("#plus").addEventListener("click",()=>{count=Math.min(maxCount(),count+1);summary()});
     sync();
@@ -350,7 +377,7 @@ document.addEventListener("click",e=>{
     $("#go").addEventListener("click",()=>{
       const d=rad("d").value, t=rad("t").value;
       const date=$("#date").value, time=$("#time").value, note=$("#note").value.trim();
-      const err=m=>{$("#err").textContent=m;$("#merr").textContent=m};
+      const err=m=>{$("#err").textContent=m};
       if(d==="custom"&&!date) return err("Please choose a date.");
       if(t==="custom"&&!time) return err("Please choose a time.");
       if(t==="custom"){
@@ -366,8 +393,28 @@ document.addEventListener("click",e=>{
       } else {
         msg=`Hi GameLink! I would like to book a player.\n\nPlayer: ${p.name} (${p.role}, ${p.rank})\nPlayer ID: ${pidText(p)}\nTeam mode: ${rad("team").value}\nMatch type: ${zoneOnly?"BR Match":rad("mt").value}\nMatches: ${count}\nDate & time: ${whenText()}\nTotal: ${money(total)} (${count} × ${money(u)})${note?`\nNote: ${note}`:""}\n\nPlease send the payment details.`;
       }
-      window.open(wa(msg),"_blank");
+      const url=wa(msg);
+      window.open(url,"_blank");
+      showConfirm(url,total,u);
     });
+    function showConfirm(url,total,u){
+      const now=rad("t").value==="now";
+      const type=girls?`${rad("bt").value==="hour"?"Hourly":"Per match"} • ${durText()}`:`${rad("team").value} • ${zoneOnly?"BR Match":rad("mt").value} • ${durText()}`;
+      const when=whenText();
+      $("#confirm").innerHTML=`<div class="okmark" aria-hidden="true">✔</div><h2>Booking request ready</h2>
+        <p class="okp">Your booking message is ready in WhatsApp. Send it there so we can share the payment details. If WhatsApp did not open, use the button below.</p>
+        <div class="line"><span>Player ID</span><b>${esc(pidText(p))}</b></div>
+        <div class="line"><span>Player</span><b>${esc(p.name)}</b></div>
+        <div class="line"><span>Booking</span><b>${esc(type)}</b></div>
+        <div class="line"><span>When</span><b>${esc(when)}</b></div>
+        <div class="line"><span>Total</span><b>${money(total)}</b></div>
+        <div class="note" style="margin-top:16px">${now?"Please wait up to 5 minutes. You will receive the player's team code on WhatsApp.":`Please be ready at ${esc(when)}. You will receive the player's team code on WhatsApp at that time.`} If the player doesn't arrive on time, you can wait or take a refund.</div>
+        <a class="btn btn-wa btn-block" href="${url}" target="_blank" rel="noopener">Open WhatsApp again</a>
+        <a class="btn btn-o btn-block" style="margin-top:10px" href="browse.html">Book another player</a>`;
+      document.querySelector(".b-grid").hidden=true; $("#confirm").hidden=false;
+      const sb=document.querySelectorAll(".steps-bar span"); sb[0].classList.remove("cur"); sb[4].classList.add("cur");
+      window.scrollTo(0,0);
+    }
   }
 })();
 
